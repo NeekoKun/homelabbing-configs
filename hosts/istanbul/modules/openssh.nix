@@ -44,6 +44,12 @@
         ];
     };
 
+    security.wrappers."ssh-key-manager" = {
+        source = "${pkgs.sshKeyManager}/bin/ssh-key-manager";
+        owner = "root";
+        group = "root";
+    };
+
     services.postgresql = {
         enable = true;
         ensureDatabases = [ "key-manager" ];
@@ -84,6 +90,8 @@
                 port = 4343;
             }
         ];
+        authorizedKeysCommand = "/run/wrappers/bin/ssh-key-manager retrieve --username %u --fingerprint %f --key-type %t --public-key %k";
+        authorizedKeysCommandUser = "nobody";
 
         settings = {
             PasswordAuthentication = false;
