@@ -4,16 +4,64 @@ Progress tracking and planned enhancements for the homelabbing infrastructure.
 
 ## Milestones
 
-### 0. Go Public
+### Setup Authentik
 
-**Status:** Current Focus
+**Status**: Current focus
 
-Turn the github repo public
-
-- [x] Cleanup history for old plaintext keys
-- [x] Rotate every key
-- [ ] Change admin password to an actual password instead of 1234
-- [x] Go public
+- [ ] Core Authentik setup
+  - [ ] Configure Authentik NixOS module
+  - [ ] Configure PostgreSQL database backend
+  - [ ] Configure Redis/Valkey caching and task queue
+  - [ ] Set up initial administrator account
+  - [ ] Configure HTTPS and trusted proxy settings
+  - [ ] Configure persistent storage and media directories
+- [ ]    Identity and user management
+  - [ ] Create user accounts
+  - [ ] Configure groups and roles
+  - [ ] Set up group-based access policies
+  - [ ] Configure user enrollment and invitation policies
+  - [ ] Configure password policies
+  - [ ] Enable multi-factor authentication (MFA)
+- [ ]    Application integration
+  - [ ] Configure OAuth2/OpenID Connect providers
+  - [ ] Configure SAML providers (if needed)
+  - [ ] Integrate Nextcloud with OpenID Connect
+  - [ ] Integrate Grafana with OAuth2
+  - [ ] Integrate Vaultwarden (if supported by the deployment)
+  - [ ] Integrate other compatible services
+  - [ ] Configure forward authentication for Nginx-proxies services
+  - [ ] Set up application-specific access policies
+  - [ ] rse proxy and networking
+  - [ ] Configure Nginx reverse proxy integration
+  - [ ] Configure external URL and internal service addresses
+  - [ ] Configure trusted proxy headers
+  - [ ] Set up secure cookie and session settings
+  - [ ] Verify OAuth2/OIDC callback URLs
+- [ ]    Security hardening
+  - [ ] Enforce MFA for privileged accounts
+  - [ ] Configure brute-force protection and login throttling
+  - [ ] Configure session expiration and revocation
+  - [ ] Restrict administrative interface access
+  - [ ] Configure secure secret management via agenix
+  - [ ] Review authentication and authorization policies
+  - [ ] Enable audit logging
+- [ ]    Backup and recovery
+  - [ ] Configure automated PostgreSQL backups
+  - [ ] Back up Authentik configuration and persistent media
+  - [ ] Document backup restoration procedures
+  - [ ] Test disaster recovery
+- [ ]    Monitoring and maintenance
+  - [ ] Expose service health and metrics to Prometheus
+  - [ ] Configure Loki log ingestion via Vector
+  - [ ] Add authentication success/failure dashboards to Grafana
+  - [ ] Configure alerts for repeated failed login attempts
+  - [ ] Document upgrade and maintenance procedures
+- [ ]    Documentation
+  - [ ] Write Authentik deployment guide
+  - [ ] Document application integration procedures
+  - [ ] Document user and group management
+  - [ ] Document MFA enrollment and recovery
+  - [ ] Add SSO architecture diagram to README.md
 
 ### Setting up Mail Server
 - [x] Setup postfix
@@ -293,7 +341,7 @@ Transition from virtual machines to bare metal deployments for improved performa
 
 ---
 
-## Cross-Cutting Concerns
+## General Concerns
 
 ### Documentation
 - [ ] Deployment guide for new setup
@@ -325,7 +373,7 @@ Transition from virtual machines to bare metal deployments for improved performa
 ## Priority Levels
 
 ### High Priority
-1. Bare metal deployment (Phase 1-2)
+1. Authentik setup completion
 2. Nextcloud setup completion
 3. Vaultwarden setup completion
 

@@ -5,25 +5,28 @@
 
 ## Services
 
-| Service | Status | Note |
-| --- | --- | --- |
-| [[Network]] | Active | Forwarding, NAT, and firewall |
-| [[CoreDNS]] | Active | LAN DNS and ad blocking |
-| [[Nginx]] | Active | TLS ingress and reverse proxy |
-| [[DDNS]] | Active | Cloudflare address updates |
-| [[GeoIP]] | Active | GeoLite2 database updates |
-| [[OpenSSH]] | Active | Local SSH endpoint |
-| [[SSH-over-TLS]] | Active | Public SSH/TLS multiplexer |
-| [[Music Namespace]] | Active | Isolated media network |
-| [[WireGuard]] | Active | VPN egress for automation |
-| [[Istanbul/Navidrome]] | Active | Music playback |
-| [[Lidarr]] | Active | Music organization |
-| [[Prowlarr]] | Active | Indexer management |
-| [[FlareSolverr]] | Active | Challenge solving helper |
-| [[qBittorrent]] | Active | VPN-bound downloads |
-| [[Coturn]] | Disabled | Planned TURN relay |
-| [[Suricata]] | Disabled | Planned WAN IDS |
-| [[Istanbul/Vector]] | Disabled | Prepared log pipeline |
+| Service                | Status   | Note                          |
+| ---------------------- | -------- | ----------------------------- |
+| [[Network]]            | Active   | Forwarding, NAT, and firewall |
+| [[CoreDNS]]            | Active   | LAN DNS and ad blocking       |
+| [[Nginx]]              | Active   | TLS ingress and reverse proxy |
+| [[DDNS]]               | Active   | Cloudflare address updates    |
+| [[GeoIP]]              | Active   | GeoLite2 database updates     |
+| [[OpenSSH]]            | Active   | Local SSH endpoint            |
+| [[Music Namespace]]    | Active   | Isolated media network        |
+| [[WireGuard]]          | Active   | VPN egress for automation     |
+| [[Istanbul/Navidrome]] | Active   | Music playback                |
+| [[Lidarr]]             | Active   | Music organization            |
+| [[Prowlarr]]           | Active   | Indexer management            |
+| [[FlareSolverr]]       | Active   | Challenge solving helper      |
+| [[qBittorrent]]        | Active   | VPN-bound downloads           |
+| [[Istanbul/Postfix]]   | Active   | Mail sending/receiving        |
+| [[Istanbul/Dovecot]]   | Active   | Mail reading/queuing          |
+| [[Istanbul/RSpamd]]    | Active   | Handles DKIM signing          |
+| [[Coturn]]             | Disabled | Planned TURN relay            |
+| [[Suricata]]           | Disabled | Planned WAN IDS               |
+| [[Istanbul/Vector]]    | Disabled | Prepared log pipeline         |
+
 
 ## Network
 

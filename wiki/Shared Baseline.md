@@ -11,6 +11,9 @@
 - Timezone is `Europe/Rome`.
 - System state version is `25.11`.
 - Agenix is imported for encrypted secrets.
+- `nixos/` contains shared configuration files for more in-depth configuration which would pollute `configuration.nix`
+	- `palette.nix` attempts to set colors of the connecting terminal over ssh to the system colors
+	- `zsh.nix` creates a shell with p10k akin to kali's default shell, for aesthetics, as well as some simple keybindings
 
 ## Host activation
 

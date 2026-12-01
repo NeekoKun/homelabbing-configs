@@ -4,63 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "1993a94ed5b46768",
+        "id": "790b109f693f41a9",
         "type": "tabs",
         "children": [
           {
-            "id": "515315300720c347",
+            "id": "15b19d63f1bb575b",
             "type": "leaf",
             "state": {
-              "type": "graph",
+              "type": "empty",
               "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
-            }
-          },
-          {
-            "id": "d0fdc7c5b1aefedb",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Istanbul/OpenSSH.md",
-                "mode": "source",
-                "source": false
-              },
               "icon": "lucide-file",
-              "title": "OpenSSH"
-            }
-          },
-          {
-            "id": "e430ed55862682c7",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Istanbul Navidrome.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Istanbul Navidrome"
-            }
-          },
-          {
-            "id": "4d10682cffe93ae1",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Istanbul Kmscon.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Istanbul Kmscon"
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -94,7 +51,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:#service/openssh",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -227,34 +184,34 @@
       "bases:Create new base": false
     }
   },
-  "active": "d0fdc7c5b1aefedb",
+  "active": "15b19d63f1bb575b",
   "lastOpenFiles": [
-    "Rome/Vector.md",
-    "Rome/Prometheus.md",
-    "Rome/Loki.md",
-    "Rome/Grafana.md",
-    "Rome/Dashboards.md",
-    "Istanbul/WireGuard.md",
-    "Istanbul/Vector.md",
-    "Istanbul/Suricata.md",
-    "Istanbul/SSH-over-TLS.md",
-    "Istanbul/qBittorrent.md",
-    "Istanbul/Prowlarr.md",
+    "Shared Baseline.md",
+    "Shared Configuration.md",
+    "Index.md",
+    "Istanbul/FlareSolverr.md",
+    "Istanbul/Dovecot.md",
+    "Istanbul/Edge Services.md",
+    "Istanbul/GeoIP.md",
+    "Istanbul/Istanbul.md",
+    "Istanbul/RSpamd.md",
+    "Istanbul/Postfix.md",
     "Istanbul/OpenSSH.md",
     "Istanbul/Nginx.md",
-    "Istanbul/Network Edge.md",
-    "Istanbul/Network.md",
-    "Istanbul/Navidrome.md",
-    "Istanbul/Music Stack.md",
-    "Istanbul/Music Namespace.md",
-    "Istanbul/Lidarr.md",
-    "Istanbul/Kmscon.md",
-    "Istanbul/GeoIP.md",
-    "Istanbul/FlareSolverr.md",
-    "Istanbul/Edge Services.md",
+    "SSH-over-TLS.md",
+    "Rome/Dashboards.md",
+    "Operations and Secrets.md",
+    "Secret Inventory.md",
+    "Fleet OpenSSH.md",
+    "Fleet Kmscon.md",
     "Istanbul/DDNS.md",
     "Istanbul/Coturn.md",
-    "Istanbul/Istanbul.md",
+    "Istanbul/CoreDNS.md",
+    "Istanbul/Suricata.md",
+    "Istanbul/qBittorrent.md",
+    "Istanbul/Prowlarr.md",
+    "Istanbul/SSH-over-TLS.md",
+    "Rome/Vector.md",
     "Rome",
     "Istanbul",
     "Alexandria",

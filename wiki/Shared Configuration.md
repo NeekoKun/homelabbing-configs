@@ -34,7 +34,7 @@ WAN is `enp0s20u3c2`; LAN is `enp0s3`. The media namespace names are `media-vpn`
 
 ## Base system
 
-[[Shared Baseline]] documents the common boot, users, packages, console, Bash/tmux, garbage collection, timezone, and state-version settings. [[Secret Inventory]] documents the agenix boundary.
+[[Shared Baseline]] documents the common boot, users, packages, console, zsh/tmux, garbage collection, timezone, and state-version settings. [[Secret Inventory]] documents the agenix boundary.
 
 > [!warning] Import boundary
 > A module file is not active merely because it exists. Confirm each host's `modules/default.nix` before treating a service as deployed.
