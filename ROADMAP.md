@@ -9,54 +9,42 @@ Progress tracking and planned enhancements for the homelabbing infrastructure.
 **Status**: Current focus
 
 - [ ] Core Authentik setup
-  - [ ] Configure Authentik NixOS module
-  - [ ] Configure PostgreSQL database backend
-  - [ ] Configure Redis/Valkey caching and task queue
-  - [ ] Set up initial administrator account
-  - [ ] Configure HTTPS and trusted proxy settings
+  - [x] Configure Authentik NixOS module
+  - [x] Configure PostgreSQL database backend
+  - [x] Set up initial administrator account
+  - [x] Configure HTTPS and trusted proxy settings
   - [ ] Configure persistent storage and media directories
-- [ ]    Identity and user management
+- [ ] Identity and user management
   - [ ] Create user accounts
   - [ ] Configure groups and roles
   - [ ] Set up group-based access policies
   - [ ] Configure user enrollment and invitation policies
   - [ ] Configure password policies
   - [ ] Enable multi-factor authentication (MFA)
-- [ ]    Application integration
+- [ ] Application integration
+  - [ ] Configure an LDAP outpost
   - [ ] Configure OAuth2/OpenID Connect providers
-  - [ ] Configure SAML providers (if needed)
   - [ ] Integrate Nextcloud with OpenID Connect
   - [ ] Integrate Grafana with OAuth2
-  - [ ] Integrate Vaultwarden (if supported by the deployment)
-  - [ ] Integrate other compatible services
+  - [ ] Integrate Vaultwarden
   - [ ] Configure forward authentication for Nginx-proxies services
   - [ ] Set up application-specific access policies
   - [ ] rse proxy and networking
-  - [ ] Configure Nginx reverse proxy integration
   - [ ] Configure external URL and internal service addresses
   - [ ] Configure trusted proxy headers
-  - [ ] Set up secure cookie and session settings
-  - [ ] Verify OAuth2/OIDC callback URLs
-- [ ]    Security hardening
+- [ ] Security hardening
   - [ ] Enforce MFA for privileged accounts
   - [ ] Configure brute-force protection and login throttling
   - [ ] Configure session expiration and revocation
-  - [ ] Restrict administrative interface access
-  - [ ] Configure secure secret management via agenix
   - [ ] Review authentication and authorization policies
   - [ ] Enable audit logging
-- [ ]    Backup and recovery
-  - [ ] Configure automated PostgreSQL backups
-  - [ ] Back up Authentik configuration and persistent media
-  - [ ] Document backup restoration procedures
-  - [ ] Test disaster recovery
-- [ ]    Monitoring and maintenance
+- [ ] Monitoring and maintenance
   - [ ] Expose service health and metrics to Prometheus
   - [ ] Configure Loki log ingestion via Vector
   - [ ] Add authentication success/failure dashboards to Grafana
   - [ ] Configure alerts for repeated failed login attempts
   - [ ] Document upgrade and maintenance procedures
-- [ ]    Documentation
+- [ ] Documentation
   - [ ] Write Authentik deployment guide
   - [ ] Document application integration procedures
   - [ ] Document user and group management
