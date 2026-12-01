@@ -13,15 +13,15 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ config, pkgs, vars, ... }:
+{ ... }:
 
 {
   programs.bash = {
     enable = true;
 
     loginShellInit = ''
-      if [ -z "$TMUX" ] && [ -n "KMSCON" ]; then
-        exec tmux
+      if [[ $- == *i* ]] && [[ -t 1 ]] && [ -z "$TMUX" ] && command -v tmux &>/dev/null && [ -n "$SSH_CONNECTION" ]; then
+        exec tmux new-session -A -s main
       fi
     '';
   };

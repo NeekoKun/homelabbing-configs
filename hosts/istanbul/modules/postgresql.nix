@@ -13,26 +13,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ config, pkgs, ... }:
-
 {
-  services.kmscon = {
-    enable = true;
-    hwRender = true;
-
-    fonts = [{
-      name = "Source Code Pro";
-      package = pkgs.source-code-pro;
-    }];
-
-    extraConfig = ''
-      font-size = 12
-      xkb-layout = it
-    '';
-  };
-
-  environment.variables = {
-    TERM = "xterm-256color";
-    COLORTERM = "truecolor";
-  };
+    services.postgresql = {
+        enable = true;
+    };
 }

@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ config, lib, pkgs, vars, ... }:
+{ pkgs, ... }:
 
 {
   imports =
@@ -57,16 +57,10 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelParams = [ "video=1920x1200" ];
+  boot.kernelParams = [ "consoleblank=60" "usbcore.autosuspend=-1" ];
 
   # Set your time zone.
   time.timeZone = "Europe/Rome";
-
-  ## USELESS: Using kmscon, set as fallback IN CASE
-  console = {
-    font = "Lat2-Terminus16";
-    keyMap = "it";
-  };
 
   systemd.services."getti@tty1".enable = false;
 
@@ -75,9 +69,10 @@
   users.users.admin = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
-    hashedPasswordFile = config.age.secrets.adminPassword.path;
+    password = "1234";
+    shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrhbe8Ow3i9PXPcBqI/X/MAv4tcJd0io7kA3Ku4AKkF neeko@arch"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP1SORqrVF2xg0MlOIi9xT82lBal98BPipIuHZIpQMfN neeko@gremlin"
     ];
   };
 
@@ -89,6 +84,7 @@
     tmux
     git
     pastel
+    nodejs_26
 
     # Tools
     python3
@@ -100,7 +96,7 @@
     dig
     mlocate
     fio
-    sqlite
+    net-tools
     
     # Monitoring
     usbutils
@@ -108,6 +104,10 @@
     btop
     htop
     fastfetch
+    duf
+    tcpdump
+    tshark
   ];
-  system.stateVersion = "25.11";
+  
+  system.stateVersion = "26.05";
 }

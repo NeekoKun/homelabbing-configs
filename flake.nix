@@ -17,15 +17,34 @@
   description = "NixOS configuration for my homeserver";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+
+    sshKeyManager = {
+      url = "git+https://codeberg.org/NeekoKun02/key-manager";
+    };
+
+    wikiContent = {
+      url = "path:./wiki";
+      flake = false;
+    };
+
+    myWiki = {
+      url = "git+https://codeberg.org/NeekoKun02/homelab-wiki.git";
+      #inputs.contents.follows = "wikiContent";
+    };
 
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    authentik-nix = {
+      url = "github:nix-community/authentik-nix";
+    };
+
   };
 
-  outputs = inputs@{ self, nixpkgs, agenix, ... }:
+  outputs = inputs@{ self, nixpkgs, agenix, authentik-nix, sshKeyManager, ... }:
     let
       vars = {
         services = {
@@ -44,6 +63,22 @@
 
           navidrome = {
             http_port = 4533;
+          };
+
+          flaresolverr = {
+            http_port = 8191;
+          };
+
+          prowlarr = {
+            http_port = 9696;
+          };
+
+          lidarr = {
+            http_port = 8686;
+          };
+
+          qbittorrent = {
+            http_port = 8181;
           };
 
           synapse = {
@@ -67,8 +102,13 @@
             token = "9c347773-7657-4258-88e1-5ff06eab805e";
           };
 
+          netns = {
+            media-isolated-vpn = "media-vpn";
+            media-isolated-vpn-host = "media-vpn-host";
+          };
+
           interfaces = {
-            wan = "enp0s9";
+            wan = "enp0s20u3c2";
             lan = "enp0s3";
           };
 
@@ -83,33 +123,36 @@
         };
       };
 
-      mkHost = name: nixpkgs.lib.nixosSystem {
+      mkHost = name: extraModules: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
-          inherit vars;
+          inherit vars inputs;
           flakeRoot = ./.;
         };
         modules = [
           agenix.nixosModules.default
           ./configuration.nix
           ./hosts/${name}/default.nix
-        ];
+        ] ++ extraModules;
       };
     in
     {
       nixosConfigurations = {
 
         # Gateway Configs
-        istanbul = mkHost "istanbul";
+        istanbul = mkHost "istanbul" [
+          authentik-nix.nixosModules.default
+          sshKeyManager.nixosModules.default
+        ];
 
         # Data Aggregation Configs
-        rome = mkHost "rome";
+        rome = mkHost "rome" [];
 
         # Synapse Configs
-        babylon = mkHost "babylon";
+        babylon = mkHost "babylon" [];
 
         # Navidrome + Nextcloud + Vaultwarden Configs
-        alexandria = mkHost "alexandria";
+        alexandria = mkHost "alexandria" [];
       };
     };
 }

@@ -10,12 +10,23 @@ Progress tracking and planned enhancements for the homelabbing infrastructure.
 
 Turn the github repo public
 
-- [ ] Cleanup history for old plaintext keys
+- [x] Cleanup history for old plaintext keys
 - [x] Rotate every key
 - [ ] Change admin password to an actual password instead of 1234
 - [x] Go public
 
-### 1. Extending Grafana Dashboard
+### Setting up Mail Server
+- [x] Setup postfix
+  - [x] Set SPF record
+  - [x] Enable DANE
+  - [x] Enable secure signing keys
+  - [x] Setup DMARC policies
+  - [ ] Pass internet.nl
+    - [ ] Get a static IPv6 address
+- [x] Setup dovecot2
+- [x] Setup rspamd
+
+### Extending Grafana Dashboard
 
 **Status:** In Progress
 
@@ -60,7 +71,7 @@ Enhance monitoring and visualization capabilities across all hosts.
 
 ---
 
-### 2. Extending Matrix to Support Element Calls
+### Extending Matrix to Support Element Calls
 
 **Status:** Planned
 
@@ -95,7 +106,7 @@ Implement VoIP/video calling capabilities for the Matrix homeserver using Elemen
 
 ---
 
-### 3. Setting Up Nextcloud
+### Setting Up Nextcloud
 
 **Status:** Partially Complete
 
@@ -146,7 +157,7 @@ Complete Nextcloud deployment and configuration for file synchronization and col
 
 ---
 
-### 4. Setting Up Vaultwarden
+### Setting Up Vaultwarden
 
 **Status:** Partially Complete
 
@@ -194,7 +205,7 @@ Deploy and configure Vaultwarden for secure password and secret management.
 
 ---
 
-### 5. Deploying to Bare Metal
+### Deploying to Bare Metal
 
 **Status:** Planned
 

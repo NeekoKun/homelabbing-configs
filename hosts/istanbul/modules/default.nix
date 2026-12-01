@@ -16,12 +16,21 @@
 {
   imports = [
     ./kmscon.nix
-    ./vector.nix
+    #./vector.nix
+    
     ./openssh.nix
-    ./suricata.nix
+    
+    #./suricata.nix
     ./nginx.nix
+    ./hysteria.nix
     ./ddns.nix
-    ./coturn.nix
-    ./geoip.nix
+    #./coturn.nix
+    #./geoip.nix
+    ./dns.nix
+
+    ./mail/default.nix
+
+    ./authentik/default.nix
+    ./music/default.nix
   ];
 }

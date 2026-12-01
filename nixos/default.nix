@@ -15,7 +15,7 @@
 
 {
   imports = [
-    ./kmscon.nix
-    ./bash.nix
+    ./zsh.nix
+    ./palette.nix
   ];
 }

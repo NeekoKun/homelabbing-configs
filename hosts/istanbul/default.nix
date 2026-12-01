@@ -13,9 +13,18 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+{ pkgs, ... }:
+
 {
-  imports = [
-    ./networking.nix
-    ./modules/default.nix
-  ];
+    imports = [
+        ./networking.nix
+        ./modules/default.nix
+    ];
+    
+    my.palette.base = "#228b22";
+
+    environment.systemPackages = with pkgs; [
+        openssl
+        fail2ban
+    ];
 }
