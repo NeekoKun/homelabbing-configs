@@ -19,7 +19,7 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./nixos/default.nix
+      ./nixos/.default.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

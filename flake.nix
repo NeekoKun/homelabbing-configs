@@ -132,7 +132,7 @@
         modules = [
           agenix.nixosModules.default
           ./configuration.nix
-          ./hosts/${name}/default.nix
+          ./hosts/${name}/.default.nix
         ] ++ extraModules;
       };
     in

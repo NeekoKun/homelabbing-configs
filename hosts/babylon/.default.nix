@@ -16,6 +16,6 @@
 {
   imports = [
     ./networking.nix
-    ./modules/default.nix
+    ./modules/.default.nix
   ];
 }

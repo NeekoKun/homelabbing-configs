@@ -19,6 +19,8 @@ let
   net = vars.network;
 in
 {
+  imports = [ ./dashboards/.default.nix ];
+  
   services.grafana = {
     enable = true;
     
@@ -71,6 +73,4 @@ in
       };
     };
   };
-
-  imports = [ ./dashboards/default.nix ];
 }

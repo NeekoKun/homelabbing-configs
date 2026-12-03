@@ -13,24 +13,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+{ vars, ... }:
+
 {
-  imports = [
-    ./kmscon.nix
-    #./vector.nix
-    
-    ./openssh.nix
-    
-    #./suricata.nix
-    ./nginx.nix
-    ./hysteria.nix
-    ./ddns.nix
-    #./coturn.nix
-    #./geoip.nix
-    ./dns.nix
-
-    ./mail/default.nix
-
-    ./authentik/default.nix
-    ./music/default.nix
-  ];
+    services.nextcloud = {
+        enable = true;
+        https = true;
+    }
 }
