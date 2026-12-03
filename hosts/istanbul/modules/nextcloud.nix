@@ -52,6 +52,10 @@
             dbpassFile = config.age.secrets.nextcloudDBPassword.path;
         };
 
+        extraApps = {
+            inherit (config.services.nextcloud.package.packages.apps) mail contacts calendar tasks;
+        };
+
         settings = {
             maintenance_window_start = 1;
             default_phone_region = "EN";
