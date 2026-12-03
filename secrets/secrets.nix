@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 let
-  admin    = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICumwFAjmBqoPr4G/A4vxOi5ZpGp0wwj6LfUuPXqLokQ admin@nixos";
+  admin    = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILgKYlvJErcUXAZXsnhaU47dkfrURUT/qQuHFVDg571o admin@istanbul";
   
   istanbul = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFjIhpusglMegUL9iXr1uaDLwpNkrJAAYocVs7zkjzN0 root@nixos";
   rome     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC0yYswP+ivHjRZmM25CIhgN0AsDz+qJfRzuQdPZ6Q5Q root@rome";
