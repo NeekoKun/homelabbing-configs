@@ -16,7 +16,7 @@
 let
   admin    = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILgKYlvJErcUXAZXsnhaU47dkfrURUT/qQuHFVDg571o admin@istanbul";
   
-  istanbul = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFjIhpusglMegUL9iXr1uaDLwpNkrJAAYocVs7zkjzN0 root@nixos";
+  istanbul = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBreLL9YCDhyqRmtEr/ieAU8sJ/igt8FQ1gj7hpUCgP0 root@istanbul";
   rome     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC0yYswP+ivHjRZmM25CIhgN0AsDz+qJfRzuQdPZ6Q5Q root@rome";
   babylon  = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGEz/MWFcawlr329O1dCeuQo/fDWXLwbybgJRZAaaOXi root@babylon";
   alexandria   = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICFKu+epULjNWFQRLVqMWb9+O0QNbLimHu648QvPM6Vn root@alexandria";
@@ -26,12 +26,14 @@ in
 {
   "admin-password.age".publicKeys = allHosts;
   "ssh-key-manager-password.age".publicKeys = [ admin istanbul ];
-  "cloudflare-env.age".publicKeys = [ admin istanbul ];
-  "cloudflare-acme.age".publicKeys = [ admin istanbul ];
-  "authentik-secrets.age".publicKeys = [ admin istanbul ];
-  "proton-private-key.age".publicKeys = [ admin istanbul ];
-  "maxmind-license-key.age".publicKeys = [ admin istanbul ];
+  "cloudflare-env.age".publicKeys = [ admin istanbul ];           #TODO: REENCRYPT ASAP
+  "cloudflare-acme.age".publicKeys = [ admin istanbul ];          #TODO: REENCRYPT ASAP
+  "authentik-secrets.age".publicKeys = [ admin istanbul ];        #TODO: REENCRYPT ASAP
+  "proton-private-key.age".publicKeys = [ admin istanbul ];       #TODO: REENCRYPT ASAP
+  "maxmind-license-key.age".publicKeys = [ admin istanbul ];      #TODO: REENCRYPT ASAP
+  "nextcloud-admin-password.age".publicKeys = [ admin istanbul ];
+  "nextcloud-database-password.age".publicKeys = [ admin istanbul ];
+
   "coturn-secret.age".publicKeys = [ admin istanbul babylon ];
-  "nextcloud-admin-password.age".publicKeys = [ admin alexandria ];
   "vaultwarden-env.age".publicKeys = [ admin alexandria ];
 }

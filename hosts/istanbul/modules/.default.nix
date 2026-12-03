@@ -31,6 +31,7 @@
     ./mail/.default.nix
 
     ./authentik/.default.nix
+    ./nextcloud.nix
     ./music/.default.nix
   ];
 }

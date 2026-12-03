@@ -13,21 +13,43 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ vars, flakeRoot, ... }:
+{ config, vars, flakeRoot, lib, ... }:
 
 {
     age.secrets.nextcloudAdminPassword = {
         file = "${flakeRoot}/secrets/nextcloud-admin-password.age";
     };
 
+    age.secrets.nextcloudDBPassword = {
+        file = "${flakeRoot}/secrets/nextcloud-database-password.age";
+    };
+
+    services.postgresql = {
+        enable = true;
+        ensureDatabases = [ "nextcloud" ];
+        ensureUsers = [
+            {
+                name = "nextcloud";
+                ensureDBOwnership = true;
+                ensureClauses = {
+                    password = "nextcloud"; # bruh
+                };
+            }
+        ];
+    };
+
     services.nextcloud = {
         enable = true;
         https = true;
-        hostname = "nextcloud.${vars.net.DNS.domain}.${vars.net.DNS.tld}";
+        hostName = "nextcloud.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
 
         config = {
-            adminpassFile = age.secrets.nextcloudAdminPassword.path;
+            adminpassFile = config.age.secrets.nextcloudAdminPassword.path;
             dbtype = "pgsql";
+            dbhost = "localhost";
+            dbuser = "nextcloud";
+            dbname = "nextcloud";
+            dbpassFile = config.age.secrets.nextcloudDBPassword.path;
         };
 
         settings = {
@@ -38,8 +60,8 @@
         };
     };
 
-    services.nginx.virtualHosts.${config.services.nextcloud.hostname} = {
+    services.nginx.virtualHosts.${config.services.nextcloud.hostName} = {
         forceSSL = true;
-        useACMEHost = "${domain}.${tld}";
+        useACMEHost = "${vars.network.DNS.domain}.${vars.network.DNS.tld}";
     };
 }
