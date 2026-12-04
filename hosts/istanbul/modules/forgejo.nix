@@ -16,7 +16,7 @@
 { config, vars, lib, pkgs, flakeRoot, ... }:
 
 let
-    vhost = "auth.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
+    vhost = "git.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
 in
 {
     imports = [ ./postgresql.nix ./mail/.default.nix ];
@@ -61,8 +61,8 @@ in
                 PROTOCOL = "smtps";
                 SMTP_ADDR = "mail.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
                 SMTP_PORT = 465;
-                FROM = "noreply@git.${vars.network.DNS.domain}.${vars.network.DNS.tld}"; #TODO: Change back to vhost
-                USER = "noreply@git.${vars.network.DNS.domain}.${vars.network.DNS.tld}"; #TODO: Change back to vhost
+                FROM = "noreply@${vhost}}";
+                USER = "noreply@${vhost}";
             };
         };
 
