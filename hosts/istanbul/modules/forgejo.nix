@@ -33,7 +33,7 @@ in
 
     age.secrets.forgejoMailerPassword = {
         file = "${flakeRoot}/secrets/forgejo-mailer-password.age";
-        mode = "400";
+        mode = "440";
         owner = "forgejo";
     };
 
