@@ -34,6 +34,7 @@
             "dkim_signing.conf".text = ''
                 path = "/var/lib/rspamd/dkim/$domain.$selector.key";
                 selector = "s2026";
+                use_domain = "${vars.network.DNS.domain}.${vars.network.DNS.tld}";
                 allow_username_mismatch = true;
                 sign_authenticated = true;
                 sign_local = true;

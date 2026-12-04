@@ -11,10 +11,14 @@
             "id": "15b19d63f1bb575b",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Istanbul/Usage/Mail.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Mail"
             }
           }
         ]
@@ -51,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "tag:#host/istanbul",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -186,6 +190,9 @@
   },
   "active": "15b19d63f1bb575b",
   "lastOpenFiles": [
+    "Istanbul/Postfix.md",
+    "Istanbul/Usage/Mail.md",
+    "Istanbul/Usage",
     "Shared Baseline.md",
     "Shared Configuration.md",
     "Index.md",
@@ -195,7 +202,6 @@
     "Istanbul/GeoIP.md",
     "Istanbul/Istanbul.md",
     "Istanbul/RSpamd.md",
-    "Istanbul/Postfix.md",
     "Istanbul/OpenSSH.md",
     "Istanbul/Nginx.md",
     "SSH-over-TLS.md",
@@ -211,7 +217,6 @@
     "Istanbul/qBittorrent.md",
     "Istanbul/Prowlarr.md",
     "Istanbul/SSH-over-TLS.md",
-    "Rome/Vector.md",
     "Rome",
     "Istanbul",
     "Alexandria",
