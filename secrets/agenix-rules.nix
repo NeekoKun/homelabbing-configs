@@ -33,6 +33,7 @@ in
   "maxmind-license-key.age".publicKeys = [ admin istanbul ];      #TODO: REENCRYPT ASAP
   "nextcloud-admin-password.age".publicKeys = [ admin istanbul ];
   "nextcloud-database-password.age".publicKeys = [ admin istanbul ];
+  "forgejo-mailer-password.age".publicKeys = [ admin istanbul ];
 
   "coturn-secret.age".publicKeys = [ admin istanbul babylon ];
   "vaultwarden-env.age".publicKeys = [ admin alexandria ];

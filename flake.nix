@@ -93,6 +93,10 @@
           vaultwarden = {
             http_port = 8222;
           };
+
+          forgejo = {
+            http_port = 3000;
+          }
         };
 
         network = {
