@@ -13,13 +13,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ config, vars, lib, flakeRoot, ... }:
+{ config, vars, lib, pkgs, flakeRoot, ... }:
 
 let
-    vhost = "git.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
+    vhost = "auth.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
 in
 {
-    imports = [ ./postgresql.nix ];
+    imports = [ ./postgresql.nix ./mail/.default.nix ];
 
     services.nginx.virtualHosts."${vhost}" = config.my.nginx.commonVHost // {
         extraConfig = ''
@@ -58,9 +58,11 @@ in
 
             mailer = {
                 ENABLED = true;
-                SMTP_ADDR = "${vars.network.DNS.domain}.${vars.network.DNS.tld}";
-                FROM = "noreply@${vars.network.DNS.domain}.${vars.network.DNS.tld}";
-                USER = "noreply@${vars.network.DNS.domain}.${vars.network.DNS.tld}";
+                PROTOCOL = "smtps";
+                SMTP_ADDR = "mail.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
+                SMTP_PORT = 465;
+                FROM = "noreply@git.${vars.network.DNS.domain}.${vars.network.DNS.tld}"; #TODO: Change back to vhost
+                USER = "noreply@git.${vars.network.DNS.domain}.${vars.network.DNS.tld}"; #TODO: Change back to vhost
             };
         };
 
@@ -69,16 +71,53 @@ in
         };
     };
 
+    users.groups."forgejo-mail".members = [ "forgejo" "postgres" ];
     age.secrets.forgejoAdminPassword = {
         file = "${flakeRoot}/secrets/forgejo-admin-password.age";
         owner = "forgejo";
+        group = "forgejo-mail";
     };
 
-    systemd.services.forgejo.preStart = let 
+    # Create a default root (admin) account as well as provisioning the mailer user and domain
+    systemd.services.forgejo.preStart = let
         adminCmd = "${lib.getExe config.services.forgejo.package} admin user";
         pwd = config.age.secrets.forgejoAdminPassword.path;
         user = "root";
     in ''
         ${adminCmd} create --admin --email "root@localhost" --username ${user} --password "$(tr -d '\n' < ${pwd})" || true
     '';
+
+
+    systemd.services.forgejo-db-setup = {
+        description = "Initialize Forgejo-related DB data (mail domain and username)";
+
+        requires = [ "postgresql.service" ];
+        after = [ "postgresql.service" ];
+
+        before = [ "forgejo.service" ];
+        requiredBy = [ "forgejo.service" ];
+
+        serviceConfig = {
+            Type = "oneshot";
+            User = "postgres";
+        };
+
+        script = ''
+            PASSWORD=$(cat ${config.age.secrets.forgejoMailerPassword.path})
+            HASH=$(printf '%s' "$PASSWORD" | ${config.services.dovecot2.package}/bin/doveadm pw -s ARGON2ID -p)
+
+            ${pkgs.postgresql}/bin/psql -d mail -v ON_ERROR_STOP=1 <<'SQL'
+                INSERT INTO domains (name)
+                VALUES ('git.${vars.network.DNS.domain}.${vars.network.DNS.tld}')
+                ON CONFLICT DO NOTHING;
+
+                INSERT INTO users (localpart, domain, password_hash)
+                VALUES ('noreply', 'git.${vars.network.DNS.domain}.${vars.network.DNS.tld}', '$HASH')
+                ON CONFLICT (localpart, domain)
+                DO UPDATE SET password_hash = EXCLUDED.password_hash;;
+            SQL
+
+            unset PASSWORD HASH
+        '';
+    };
 }
