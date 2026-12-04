@@ -104,17 +104,17 @@ in
 
         script = ''
             PASSWORD=$(cat ${config.age.secrets.forgejoMailerPassword.path})
-            HASH=$(printf '%s' "$PASSWORD" | ${config.services.dovecot2.package}/bin/doveadm pw -s ARGON2ID -p)
+            HASH=$(printf '%s' "$PASSWORD" | ${config.services.dovecot2.package}/bin/doveadm pw -s ARGON2ID)
 
-            ${pkgs.postgresql}/bin/psql -d mail -v ON_ERROR_STOP=1 <<'SQL'
+            ${pkgs.postgresql}/bin/psql -d mail -v ON_ERROR_STOP=1 -v hash="$HASH" <<'SQL'
                 INSERT INTO domains (name)
                 VALUES ('git.${vars.network.DNS.domain}.${vars.network.DNS.tld}')
                 ON CONFLICT DO NOTHING;
 
                 INSERT INTO users (localpart, domain, password_hash)
-                VALUES ('noreply', 'git.${vars.network.DNS.domain}.${vars.network.DNS.tld}', '$HASH')
+                VALUES ('noreply', 'git.${vars.network.DNS.domain}.${vars.network.DNS.tld}', :'hash')
                 ON CONFLICT (localpart, domain)
-                DO UPDATE SET password_hash = EXCLUDED.password_hash;;
+                DO UPDATE SET password_hash = EXCLUDED.password_hash;
             SQL
 
             unset PASSWORD HASH
