@@ -31,7 +31,7 @@
     ./mail/.default.nix
 
     ./forgejo.nix
-    ./authentik/.default.nix
+    #./authentik/.default.nix
     ./nextcloud.nix
     ./music/.default.nix
   ];

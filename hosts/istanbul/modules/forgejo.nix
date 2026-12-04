@@ -19,6 +19,8 @@ let
     vhost = "git.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
 in
 {
+    imports = [ ./postgresql.nix ];
+
     services.nginx.virtualHosts."${vhost}" = config.my.nginx.commonVHost // {
         extraConfig = ''
             client_max_body_size 512M;
@@ -77,6 +79,6 @@ in
         pwd = config.age.secrets.forgejoAdminPassword.path;
         user = "root";
     in ''
-        ${adminCmd} create --admin --email "root@localhost" --username ${user} --password "$(tr -d '\n' < ${pwd.path})" || true
+        ${adminCmd} create --admin --email "root@localhost" --username ${user} --password "$(tr -d '\n' < ${pwd})" || true
     '';
 }
