@@ -13,20 +13,20 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ config, vars, flakeRoot, ... }:
+{ config, vars, lib, flakeRoot, ... }:
 
 let
     vhost = "git.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
 in
 {
-    services.nginx.vhost = config.my.nginx.commonVHost // {
+    services.nginx.virtualHosts."${vhost}" = config.my.nginx.commonVHost // {
         extraConfig = ''
             client_max_body_size 512M;
         '';
 
-        location."/" = {
-            proxyPass = "http://localhost:${toString vars.network.services.forgejo.http_port}";
-        }
+        locations."/" = {
+            proxyPass = "http://localhost:${toString vars.services.forgejo.http_port}";
+        };
     };
 
     age.secrets.forgejoMailerPassword = {
@@ -44,7 +44,7 @@ in
             server = {
                 DOMAIN = vhost;
                 ROOT_URL = "https://${vhost}/";
-                HTTP_PORT = vars.network.services.forgejo.http_port;
+                HTTP_PORT = vars.services.forgejo.http_port;
             };
 
             service.DISABLE_REGISTRATION = true;
@@ -63,7 +63,20 @@ in
         };
 
         secrets = {
-            mailer.PASSWD = config.age.secrets.forgejo-mailer-password.path;
+            mailer.PASSWD = config.age.secrets.forgejoMailerPassword.path;
         };
     };
+
+    age.secrets.forgejoAdminPassword = {
+        file = "${flakeRoot}/secrets/forgejo-admin-password.age";
+        owner = "forgejo";
+    };
+
+    systemd.services.forgejo.preStart = let 
+        adminCmd = "${lib.getExe config.services.forgejo.package} admin user";
+        pwd = config.age.secrets.forgejoAdminPassword.path;
+        user = "root";
+    in ''
+        ${adminCmd} create --admin --email "root@localhost" --username ${user} --password "$(tr -d '\n' < ${pwd.path})" || true
+    '';
 }

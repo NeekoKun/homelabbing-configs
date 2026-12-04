@@ -96,7 +96,7 @@
 
           forgejo = {
             http_port = 3000;
-          }
+          };
         };
 
         network = {
