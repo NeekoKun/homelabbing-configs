@@ -26,8 +26,8 @@ in
 {
   "admin-password.age".publicKeys = allHosts;
   "ssh-key-manager-password.age".publicKeys = [ admin istanbul ];
-  "cloudflare-env.age".publicKeys = [ admin istanbul ];           #TODO: REENCRYPT ASAP
-  "cloudflare-acme.age".publicKeys = [ admin istanbul ];          #TODO: REENCRYPT ASAP
+  "cloudflare-env.age".publicKeys = [ admin istanbul ];
+  "cloudflare-acme.age".publicKeys = [ admin istanbul ];
   "authentik-secrets.age".publicKeys = [ admin istanbul ];        #TODO: REENCRYPT ASAP
   "proton-private-key.age".publicKeys = [ admin istanbul ];       #TODO: REENCRYPT ASAP
   "maxmind-license-key.age".publicKeys = [ admin istanbul ];      #TODO: REENCRYPT ASAP
