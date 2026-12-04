@@ -31,10 +31,12 @@ in
         };
     };
 
+    users.groups."forgejo-mail".members = [ "forgejo" "postgres" ];
     age.secrets.forgejoMailerPassword = {
         file = "${flakeRoot}/secrets/forgejo-mailer-password.age";
         mode = "440";
         owner = "forgejo";
+        group = "forgejo-mail";
     };
 
     services.forgejo = {
@@ -71,11 +73,9 @@ in
         };
     };
 
-    users.groups."forgejo-mail".members = [ "forgejo" "postgres" ];
     age.secrets.forgejoAdminPassword = {
         file = "${flakeRoot}/secrets/forgejo-admin-password.age";
         owner = "forgejo";
-        group = "forgejo-mail";
     };
 
     # Create a default root (admin) account as well as provisioning the mailer user and domain
