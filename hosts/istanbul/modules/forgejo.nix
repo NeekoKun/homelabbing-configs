@@ -104,7 +104,7 @@ in
 
         script = ''
             PASSWORD=$(cat ${config.age.secrets.forgejoMailerPassword.path})
-            HASH=$(printf '%s' "$PASSWORD" | ${config.services.dovecot2.package}/bin/doveadm pw -s ARGON2ID)
+            HASH=$(${config.services.dovecot2.package}/bin/doveadm pw -s ARGON2ID -p "$PASSWORD")
 
             ${pkgs.postgresql}/bin/psql -d mail -v ON_ERROR_STOP=1 -v hash="$HASH" <<'SQL'
                 INSERT INTO domains (name)
