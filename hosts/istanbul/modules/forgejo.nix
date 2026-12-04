@@ -63,7 +63,7 @@ in
                 PROTOCOL = "smtps";
                 SMTP_ADDR = "mail.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
                 SMTP_PORT = 465;
-                FROM = "noreply@${vhost}}";
+                FROM = "noreply@${vhost}";
                 USER = "noreply@${vhost}";
             };
         };
