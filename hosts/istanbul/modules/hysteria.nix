@@ -41,6 +41,7 @@ let
 
   prepareConfig = pkgs.writeShellScript "hysteria-prepare-config" ''
     set -eu
+    mkdir -p /run/hysteria
     install -m 600 ${hysteriaTemplate} /run/hysteria/server.yaml
     ${pkgs.replace-secret}/bin/replace-secret '@AUTH_PASSWORD@' \
       ${config.age.secrets.hysteriaAuth.path} /run/hysteria/server.yaml
