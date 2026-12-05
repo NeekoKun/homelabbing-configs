@@ -42,12 +42,14 @@ let
   prepareConfig = pkgs.writeShellScript "hysteria-prepare-config" ''
     set -eu
     install -m 600 ${hysteriaTemplate} /run/hysteria/server.yaml
-    ${pkgs.replace-secret}/bin/replace-secret '@AUTH_PASSWORD@' \
-      ${config.age.secrets.hysteriaAuth.path} /run/hysteria/server.yaml
+    ${pkgs.replace-secret}/bin/replace-secret '@AUTH_PASSWORD@' ${config.age.secrets.hysteriaAuth.path} /run/hysteria/server.yaml
   '';
 in
 {
-    age.secrets.hysteriaAuth.file = "${flakeRoot}/secrets/hysteria-auth.age";
+    age.secrets.hysteriaAuth = {
+        file = "${flakeRoot}/secrets/hysteria-auth.age";
+        owner = "hysteria";
+    };
 
     users.users.hysteria = {
         isSystemUser = true;
