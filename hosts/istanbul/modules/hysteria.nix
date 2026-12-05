@@ -41,7 +41,6 @@ let
 
   prepareConfig = pkgs.writeShellScript "hysteria-prepare-config" ''
     set -eu
-    mkdir -p /run/hysteria
     install -m 600 ${hysteriaTemplate} /run/hysteria/server.yaml
     ${pkgs.replace-secret}/bin/replace-secret '@AUTH_PASSWORD@' \
       ${config.age.secrets.hysteriaAuth.path} /run/hysteria/server.yaml
@@ -66,6 +65,8 @@ in
             ExecStart = "${pkgs.hysteria}/bin/hysteria server -c /run/hysteria/server.yaml";
             User = "hysteria";
             Group = "hysteria";
+            RuntimeDirectory = "hysteria";
+            RuntimeDirectoryMode = "0700";
             StateDirectory = "hysteria";
             AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
             Restart = "on-failure";
