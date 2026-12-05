@@ -43,7 +43,7 @@ let
     set -eu
     install -m 600 ${hysteriaTemplate} /run/hysteria/server.yaml
     ${pkgs.replace-secret}/bin/replace-secret '@AUTH_PASSWORD@' \
-      ${config.age.secrets.hysteria-auth.path} /run/hysteria/server.yaml
+      ${config.age.secrets.hysteriaAuth.path} /run/hysteria/server.yaml
   '';
 in
 {
