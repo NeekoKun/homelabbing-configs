@@ -13,34 +13,42 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ pkgs, ... }:
+{ config, pkgs, flakeRoot, ... }:
 
 let
-    hysteriaConfigs = pkgs.writeText "hysteria-server.yaml" ''
-        listen: :443
+  hysteriaTemplate = pkgs.writeText "hysteria-server.yaml.template" ''
+    listen: :443
 
-        tls:
-            cert: /var/lib/hysteria/fullchain.pem
-            key: /var/lib/hysteria/key.pem
+    tls:
+      cert: /var/lib/hysteria/fullchain.pem
+      key: /var/lib/hysteria/key.pem
 
-        auth:
-            type: password
-            password: "*+G^!h~Ooj!4u9BchiMtQ%N#Nv0),GcS0@w1WP#2,|s<h8uE,~/mkp;t5u>e[VCE"
+    auth:
+      type: password
+      password: "@AUTH_PASSWORD@"
 
-        masquerade:
-            type: proxy
-            proxy:
-                url: http://127.0.0.1:4533
-                rewriteHost: true
+    masquerade:
+      type: proxy
+      proxy:
+        url: http://127.0.0.1:4533
+        rewriteHost: true
 
-        # Optional: extra QUIC-handshake obfuscation against fingerprinting
-        # obfs:
-        #   type: salamander
-        #   salamander:
-        #     password: "mCJ(xBOQ5x8)YZc{F'$V-c)vUC)Jc`,3B3ytanG~R+iHHko%E)fnVg4_>ck1:S1J"
-    '';
+    #obfs:
+    #  type: salamander
+    #  salamander:
+    #    password: "@OBFS_PASSWORD@"
+  '';
+
+  prepareConfig = pkgs.writeShellScript "hysteria-prepare-config" ''
+    set -eu
+    install -m 600 ${hysteriaTemplate} /run/hysteria/server.yaml
+    ${pkgs.replace-secret}/bin/replace-secret '@AUTH_PASSWORD@' \
+      ${config.age.secrets.hysteria-auth.path} /run/hysteria/server.yaml
+  '';
 in
 {
+    age.secrets.hysteriaAuth.file = "${flakeRoot}/secrets/hysteria-auth.age";
+
     users.users.hysteria = {
         isSystemUser = true;
         group = "hysteria";
@@ -53,11 +61,8 @@ in
         wants = [ "network-online.target" ];
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
-            ExecStartPre = pkgs.writeShellScript "hysteria-prep" ''
-                install -m0600 -o hysteria -g hysteria /var/lib/acme/navidrome.neekokun.com/fullchain.pem /var/lib/hysteria/fullchain.pem
-                install -m0600 -o hysteria -g hysteria /var/lib/acme/navidrome.neekokun.com/key.pem /var/lib/hysteria/key.pem
-            '';
-            ExecStart = "${pkgs.hysteria}/bin/hysteria server -c ${hysteriaConfigs}";
+            ExecStartPre = prepareConfig;
+            ExecStart = "${pkgs.hysteria}/bin/hysteria server -c /run/hysteria/server.yaml";
             User = "hysteria";
             Group = "hysteria";
             StateDirectory = "hysteria";

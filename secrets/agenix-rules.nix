@@ -31,6 +31,7 @@ in
   "authentik-secrets.age".publicKeys = [ admin istanbul ];        #TODO: REENCRYPT ASAP
   "proton-private-key.age".publicKeys = [ admin istanbul ];       #TODO: REENCRYPT ASAP
   "maxmind-license-key.age".publicKeys = [ admin istanbul ];      #TODO: REENCRYPT ASAP
+  "hysteria-auth.age".publicKeys = [ admin istanbul ];
   "nextcloud-admin-password.age".publicKeys = [ admin istanbul ];
   "nextcloud-database-password.age".publicKeys = [ admin istanbul ];
   "forgejo-mailer-password.age".publicKeys = [ admin istanbul ];
