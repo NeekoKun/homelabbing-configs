@@ -17,6 +17,7 @@
 
 let
     vhost = "git.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
+    inherit (lib.lists) head;
 in
 {
     imports = [ ./postgresql.nix ./mail/.default.nix ];
@@ -49,6 +50,7 @@ in
                 DOMAIN = vhost;
                 ROOT_URL = "https://${vhost}/";
                 HTTP_PORT = vars.services.forgejo.http_port;
+                SSH_PORT = head config.services.openssh.ports;
             };
 
             service.DISABLE_REGISTRATION = true;

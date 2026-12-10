@@ -63,6 +63,12 @@ in
             '';
 
             virtualHosts = {
+                "upload.${vars.network.DNS.domain}.${vars.network.DNS.tld}" = config.my.nginx.commonVHost // {
+                    locations."/" = {
+                        proxyPass = "http://127.0.0.1:13173";
+                    };
+                };
+
                 "navidrome.${vars.network.DNS.domain}.${vars.network.DNS.tld}" = {
                     serverAliases = [ ];
                     forceSSL = true;
