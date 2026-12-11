@@ -21,6 +21,7 @@
         ./dovecot.nix
         ./mailuser.nix
         ./rspamd.nix
+        ./roundcube.nix
     ];
 
     environment.systemPackages = with pkgs; [
