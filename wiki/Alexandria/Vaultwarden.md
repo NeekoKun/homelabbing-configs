@@ -5,7 +5,7 @@
 
 ## Configuration
 
-- Listens on `0.0.0.0:8222`.
+- Listens on `0.0.0.0:8333`.
 - Public domain: `vaultwarden.neekokun.com`.
 - User signups are disabled.
 - Backup directory: `/home/vaultwarden/data`.
@@ -13,6 +13,6 @@
 
 ## Access
 
-Istanbul Nginx proxies the public hostname to `192.168.2.4:8222`. Keep the service's domain and proxy behavior aligned when changing either host.
+Istanbul Nginx proxies the public hostname to `192.168.2.4:8333`. Keep the service's domain and proxy behavior aligned when changing either host.
 
 [^source]: `hosts/alexandria/modules/vaultwarden.nix`, `hosts/istanbul/modules/nginx.nix`, `secrets/secrets.nix`

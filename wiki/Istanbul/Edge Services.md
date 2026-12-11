@@ -25,7 +25,7 @@ Configured virtual hosts include:
 | --- | --- |
 | `wiki.neekokun.com` | Static root from `inputs.myWiki.packages.x86_64-linux.wiki` |
 | `navidrome.neekokun.com` | Local port `4533` |
-| `vaultwarden.neekokun.com` | Alexandria port `8222` |
+| `vaultwarden.neekokun.com` | Alexandria port `8333` |
 | `nextcloud.neekokun.com` | Alexandria default HTTP service |
 | `grafana.neekokun.com` | Rome port `2342` |
 | `matrix.neekokun.com` | Babylon port `8008`, websockets enabled |

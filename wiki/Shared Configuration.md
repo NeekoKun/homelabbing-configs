@@ -30,7 +30,7 @@ WAN is `enp0s20u3c2`; LAN is `enp0s3`. The media namespace names are `media-vpn`
 | qBittorrent | `8181` |
 | Synapse | `8008` |
 | Coturn | `3478` / `3480` |
-| Vaultwarden | `8222` |
+| Vaultwarden | `8333` |
 
 ## Base system
 

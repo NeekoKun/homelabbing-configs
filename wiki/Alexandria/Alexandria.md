@@ -11,7 +11,7 @@
 | [[Fleet OpenSSH]] | Active | Host SSH | Administrative access |
 | [[Alexandria/Navidrome]] | Active | `0.0.0.0:4533` | Music playback from `/mnt/music` |
 | [[Nextcloud]] | Active | HTTP `:80` | Cloud, calendar, contacts, tasks, and news |
-| [[Vaultwarden]] | Active | `0.0.0.0:8222` | Password manager; signups disabled |
+| [[Vaultwarden]] | Active | `0.0.0.0:8333` | Password manager; signups disabled |
 | [[Alexandria/Vector]] | Active | Vector API as configured | Logs and host metrics to Rome |
 
 ## Network

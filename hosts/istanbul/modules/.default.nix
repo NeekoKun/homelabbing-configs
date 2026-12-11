@@ -32,6 +32,7 @@
 
     ./forgejo.nix
     #./authentik/.default.nix
+    ./vaultwarden.nix
     ./nextcloud.nix
     ./music/.default.nix
   ];

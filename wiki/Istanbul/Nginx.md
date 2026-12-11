@@ -17,7 +17,7 @@
 | --- | --- |
 | `wiki.neekokun.com` | External `myWiki` package |
 | `navidrome.neekokun.com` | `127.0.0.1:4533` |
-| `vaultwarden.neekokun.com` | Alexandria `192.168.2.4:8222` |
+| `vaultwarden.neekokun.com` | Alexandria `192.168.2.4:8333` |
 | `nextcloud.neekokun.com` | Alexandria HTTP `:80` |
 | `grafana.neekokun.com` | Rome `192.168.2.2:2342` |
 | `matrix.neekokun.com` | Babylon `192.168.2.3:8008` |

@@ -91,7 +91,7 @@
           };
 
           vaultwarden = {
-            http_port = 8222;
+            http_port = 8333;
           };
 
           forgejo = {

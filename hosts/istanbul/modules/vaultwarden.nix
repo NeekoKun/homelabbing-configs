@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ config, vars, flakeRoot, ... }:
+{ config, vars, pkgs, flakeRoot, ... }:
 let
     vhost = "warden.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
 in
@@ -42,13 +42,14 @@ in
             SMTP_HOST = "mail.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
             SMTP_SECURITY = "force_tls";
             SMTP_FROM = "noreply@warden.neekokun.com"; # Requires SMTP_PASSWORD in the env file
+            SMTP_USERNAME = "noreply@warden.neekokun.com";
             SMTP_FROM_NAME = "neekokun.com Vaultwarden server";
         };
     };
 
-    services.nginx.virtualHosts."${vhost}" = config.my.nginx.commonVHosts // {
+    services.nginx.virtualHosts."${vhost}" = config.my.nginx.commonVHost // {
         locations."/" = {
-            proxyPass = "http://127.0.0.1:${toString config.services.vaultwarden.config.ROCKET_PORT}";
+            proxyPass = "http://127.0.0.1:${toString vars.services.vaultwarden.http_port}";
             proxyWebsockets = true;
         };
     };
