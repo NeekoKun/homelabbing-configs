@@ -36,7 +36,7 @@ in
   "nextcloud-database-password.age".publicKeys = [ admin istanbul ];
   "forgejo-mailer-password.age".publicKeys = [ admin istanbul ];
   "forgejo-admin-password.age".publicKeys = [ admin istanbul ];
+  "vaultwarden-env.age".publicKeys = [ admin istanbul ];
 
   "coturn-secret.age".publicKeys = [ admin istanbul babylon ];
-  "vaultwarden-env.age".publicKeys = [ admin alexandria ];
 }
