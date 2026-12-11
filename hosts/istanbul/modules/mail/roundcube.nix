@@ -13,19 +13,42 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ ... }:
+{ config, vars, pkgs, ... }:
 
+let
+    vhost = "webmail.${vars.network.DNS.domain}.${vars.network.DNS.tld}";
+in
 {
     services.roundcube = {
         enable = true;
-        hostName = "127.0.0.1";
-        configureNginx = false;
+        hostName = vhost;
 
         extraConfig = ''
-            $config['imap_host'] = 'ssl://mail.example.com';
-            $config['smtp_host'] = 'tls://mail.example.com';
+            $config['imap_host'] = 'ssl://mail.${vars.network.DNS.domain}.${vars.network.DNS.tld}:993';
+            $config['smtp_host'] = 'tls://mail.${vars.network.DNS.domain}.${vars.network.DNS.tld}:465';
             $config['smtp_user'] = '%u';
             $config['smtp_pass'] = '%p';
         '';
-    }
+
+        dicts = with pkgs.aspellDicts; [
+            en
+            it
+        ];
+
+        plugins = [
+            "persistent_login"
+            "ident_switch"
+        ];
+    };
+
+    services.nginx.virtualHosts.${config.services.roundcube.hostName} = {
+        forceSSL = false;
+        enableACME = false;
+        listen = [
+            {
+                addr = "127.0.0.1";
+                port = 8000;
+            }
+        ];
+    };
 }
