@@ -30,7 +30,7 @@
 
     ./mail/.default.nix
 
-    ./forgejo.nix
+    ./forgejo/.default.nix
     ./fail2ban.nix
     #./authentik/.default.nix
     #./nextcloud.nix

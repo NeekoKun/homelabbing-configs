@@ -20,7 +20,11 @@ let
     inherit (lib.lists) head;
 in
 {
-    imports = [ ./postgresql.nix ./mail/.default.nix ];
+    imports = [
+        ../postgresql.nix
+        ../mail/.default.nix
+        ./fail2ban.nix
+    ];
 
     services.nginx.virtualHosts."${vhost}" = config.my.nginx.commonVHost // {
         extraConfig = ''
@@ -53,6 +57,8 @@ in
                 ROOT_URL = "https://${vhost}/";
                 HTTP_PORT = vars.services.forgejo.http_port;
                 SSH_PORT = head config.services.openssh.ports;
+                ENABLE_CAPTCHA = true;
+                REQUIRE_CAPTCHA_FOR_LOGIN = true;
             };
 
             service.DISABLE_REGISTRATION = true;
