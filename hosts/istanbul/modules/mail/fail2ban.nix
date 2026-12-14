@@ -16,7 +16,7 @@
 { ... }:
 
 {
-    imports = [ "../fail2ban.nix" ];
+    imports = [ ../fail2ban.nix ];
 
     services.fail2ban = {
         enable = true;

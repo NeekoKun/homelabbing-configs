@@ -31,8 +31,9 @@
     ./mail/.default.nix
 
     ./forgejo.nix
+    ./fail2ban.nix
     #./authentik/.default.nix
-    ./nextcloud.nix
+    #./nextcloud.nix
     ./music/.default.nix
   ];
 }

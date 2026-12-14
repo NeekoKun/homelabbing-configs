@@ -17,7 +17,12 @@
   description = "NixOS configuration for my homeserver";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    owasp-crs = {
+      url = "github:coreruleset/coreruleset";
+      flake = false;
+    };
 
     sshKeyManager = {
       url = "git+https://codeberg.org/NeekoKun02/key-manager";
@@ -44,7 +49,7 @@
 
   };
 
-  outputs = inputs@{ self, nixpkgs, agenix, authentik-nix, sshKeyManager, ... }:
+  outputs = inputs@{ self, nixpkgs, agenix, authentik-nix, sshKeyManager, owasp-crs, ... }:
     let
       vars = {
         services = {

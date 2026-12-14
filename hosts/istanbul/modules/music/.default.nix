@@ -39,11 +39,11 @@
 
     imports = [
         ./navidrome.nix
-        ./lidarr.nix
-        ./prowlarr.nix
-        ./flaresolverr.nix
-        ./qbittorrent.nix
-        ./netns.nix
-        ./vpn.nix
+        #./lidarr.nix
+        #./prowlarr.nix
+        #./flaresolverr.nix
+        #./qbittorrent.nix
+        #./netns.nix
+        #./vpn.nix
     ];
 }

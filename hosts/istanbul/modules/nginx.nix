@@ -34,10 +34,51 @@ in
     config = {
         environment.systemPackages = with pkgs; [
             nginx
+            libmodsecurity
         ];
+
+        systemd.tmpfiles.rules = [
+            "d /var/log/modsecurity             0750 nginx nginx -"
+            "f /var/log/modsecurity/debug.log   0640 nginx nginx -"
+            "d /var/lib/modsecurity             0750 nginx nginx -"
+        ];
+
+        environment.etc = {
+            "nginx/modsecurity.conf".text = ''
+                # ModSecurity engine
+                SecRuleEngine On
+
+                # Request inspection
+                SecRequestBodyAccess On
+                SecResponseBodyAccess Off
+
+                # Audit logging
+                SecAuditEngine RelevantOnly
+                SecAuditLogType Serial
+                SecAuditLog /var/log/modsecurity/audit.log
+                SecAuditLogParts ABIJDEFHZ
+
+                # Temporary and persistent data
+                SecTmpDir /var/lib/modsecurity/tmp
+                SecDataDir /var/lib/modsecurity/data
+
+                # Unicode support
+                SecUnicodeMapFile /etc/nginx/unicode.mapping 20127
+                SecStatusEngine Off
+
+                # OWASP Core Rule Set
+                Include ${inputs.owasp-crs}/crs-setup.conf.example
+                Include ${inputs.owasp-crs}/rules/*.conf
+            '';
+            "nginx/unicode.mapping".source ="${pkgs.nginxModules.modsecurity}/.github/nginx/unicode.mapping";
+        };
 
         services.nginx = {
             enable = true;
+
+            additionalModules = [
+                pkgs.nginxModules.modsecurity
+            ];
 
             recommendedTlsSettings = true;
             recommendedOptimisation = true;
@@ -74,20 +115,27 @@ in
                     forceSSL = true;
                     useACMEHost = "navidrome.${domain}.${tld}";
 
+                    extraConfig = ''
+                        modsecurity on;
+                        modsecurity_rules_file /etc/nginx/modsecurity.conf;
+                        add_header Alt-Svc 'h3=":443"; ma=864000' always;
+                    '';
+
                     locations."/.well-known/acme-challenge".root = "/var/lib/acme/acme-challenge";
                     
                     locations."/" = {
                         proxyPass = "http://127.0.0.1:${toString vars.services.navidrome.http_port}";
                         proxyWebsockets = true;
                     };
-
-                    extraConfig = ''
-                        add_header Alt-Svc 'h3=":443"; ma=864000' always;
-                    '';
                 };
 
                 "wiki.${domain}.${tld}" = config.my.nginx.commonVHost // {
                     root = inputs.myWiki.packages.x86_64-linux.wiki;
+
+                    extraConfig = ''
+                        modsecurity on;
+                        modsecurity_rules_file /etc/nginx/modsecurity.conf;
+                    '';
 
                     locations."/" = {
                         tryFiles = "$uri $uri/ $uri.html =404";
@@ -96,6 +144,11 @@ in
                 };
 
                 "contacts.${domain}.${tld}" = {
+                    extraConfig = ''
+                        modsecurity on;
+                        modsecurity_rules_file /etc/nginx/modsecurity.conf;
+                    '';
+
                     listen = [ { addr = "127.0.0.1"; port = 8222; } ];
                     locations."/" = {
                         return = "302 https://${domain}.${tld}/contacts";
@@ -112,6 +165,11 @@ in
 
                 "${domain}.${tld}" = config.my.nginx.commonVHost // {
                     default = true;
+
+                    extraConfig = ''
+                        modsecurity on;
+                        modsecurity_rules_file /etc/nginx/modsecurity.conf;
+                    '';
 
                     locations."/.well-known/matrix/server" = {
                         return = ''200 "{\"m.server\": \"matrix.${domain}.${tld}:443\"}"'';
@@ -135,6 +193,10 @@ in
 
         systemd.services.nginx.serviceConfig = {
             StartLimitIntervalSec = 0; # Avoid STUPID crash due to restarts
+            ReadWritePaths = [
+                "/var/log/modsecurity"
+                "/var/lib/modsecurity"
+            ];
         };
 
         age.secrets.cloudflareAcme.file = "${flakeRoot}/secrets/cloudflare-acme.age";
@@ -145,7 +207,6 @@ in
             defaults = {
                 email = "neekokun@proton.me";
                 dnsProvider = "cloudflare";
-                extraLegoFlags = [ "--dns.propagation-wait" "60s" ];
                 credentialFiles = {
                     CLOUDFLARE_DNS_API_TOKEN_FILE = config.age.secrets.cloudflareAcme.path;
                 };

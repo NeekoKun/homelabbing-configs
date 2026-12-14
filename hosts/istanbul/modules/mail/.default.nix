@@ -22,6 +22,7 @@
         ./mailuser.nix
         ./rspamd.nix
         ./roundcube.nix
+        ./fail2ban.nix
     ];
 
     environment.systemPackages = with pkgs; [

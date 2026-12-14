@@ -25,6 +25,8 @@ in
     services.nginx.virtualHosts."${vhost}" = config.my.nginx.commonVHost // {
         extraConfig = ''
             client_max_body_size 512M;
+            modsecurity on;
+            modsecurity_rules_file /etc/nginx/modsecurity.conf;
         '';
 
         locations."/" = {

@@ -25,7 +25,7 @@ let
   colors = generateColors "9200B3";
 in 
 {
-  services.kmscon.extraConfig = ''
+  services.kmscon.config = ''
     font-size = 12
     xkb-layout = it
     palette = custom

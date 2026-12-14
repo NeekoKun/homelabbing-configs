@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-{ ... }:
+{ pkgs, ... }:
 
 {
     services.fail2ban = {
@@ -29,17 +29,16 @@
         };
 
         jails = {
-            apache-nohome-iptables.settings = {
-                # Block an IP address if it accesses a non-existent
-                # home directory more than 5 times in 10 minutes,
-                # since that indicates that it's scanning.
-                filter = "apache-nohome";
-                action = ''iptables-multiport[name=HTTP, port="http,https"]'';
-                logpath = "/var/log/httpd/error_log*";
+            nginx-modsecurity.settings = {
+                enabled = true;
+                filter = "nginx-modsecurity";
                 backend = "systemd";
-                findtime = 600;
-                bantime  = 600;
+                journalmatch = "_SYSTEMD_UNIT=nginx.service";
+
+                port = "http,https";
                 maxretry = 5;
+                findtime = "10m";
+                bantime = "1h";
             };
 
             sshd.settings = {
@@ -51,5 +50,13 @@
                 bantime = "1h";
             };
         };
+    };
+
+    environment.etc = {
+        "fail2ban/filter.d/nginx-modsecurity.conf".text = ''
+            [Definition]
+            failregex = ^.*ModSecurity: Access denied with code 403\b.*client: <HOST>(?:,|$)
+            ignoreregex =
+        '';
     };
 }
